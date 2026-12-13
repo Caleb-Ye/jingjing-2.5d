@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鲸鲸大王 · 立体海港 2.5D</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="game" aria-label="鲸鲸大王城市破坏游戏"></canvas>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 29C18 11 9 19 2 8c-1 15 7 21 16 22l6 10 6-10c10-1 17-8 16-22-8 11-16 3-22 21Z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3 39q5-4 10 0t10 0 10 0 11 0"/></svg>鲸鲸大王 <small>蓝湾港</small></a><div class="top-actions"><button id="view">视角 · 右斜 Z</button><button id="cinema" title="按 V 返回，Esc 暂停">净屏 V</button><button id="help">玩法</button><details id="options"><summary>设置</summary><div><button id="sound">声音</button><button id="daycycle">昼夜：流转</button><button id="weather">天气：自动</button><button id="motion">震屏：开</button><button id="quiet">静享 H</button><button id="reset">重建城市</button></div></details><button id="pause">暂停 Ⅱ</button></div></header>
+<div class="location"><i></i> 蓝湾市 <span>／ 无限街区 · 自由漫游</span></div>
+<div class="city-map"><div><span>街区地图</span><span id="district">海风街</span></div><canvas id="minimap" width="440" height="148" aria-label="街区地图与角色位置"></canvas></div>
+<div id="charge-hud" hidden><b>投掷蓄力</b><div><i id="charge-fill"></i></div><span>瞄准方向 · 松开左键投掷 · E 放下</span></div>
+
+<button id="burst" aria-pressed="false" title="随时按 F 切换体型"><kbd>F</kbd> <span id="burst-label">变大一点</span></button>
+<button id="quiet-exit" hidden>显示界面 H</button>
+<div id="toast" role="status"></div><div id="crosshint"></div>
+<footer>
+<div class="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 冲撞</span><span><kbd>左键长按</kbd> 举起</span></div>
+<div class="fight">
+<div id="throwHelp" hidden><b id="grabInfo"></b><span>J 快投</span><span>Q 蓄力</span><span>E 轻放</span></div>
+<button id="sweep"><svg viewBox="0 0 32 32"><path d="M16 24Q3 23 2 6Q12 7 16 15Q20 7 30 6Q29 22 16 24L16 30"/></svg><span id="sweepLabel">甩尾</span><kbd>L</kbd></button><button id="gulp"><svg viewBox="0 0 32 32"><path d="M3 10h16a4 4 0 1 0-4-4M2 16h23a4 4 0 1 1-4 4M6 22h7a4 4 0 1 1-4 4"/></svg>鲸吞<kbd>R</kbd></button>
+<button id="slam"><svg viewBox="0 0 32 32"><path d="M16 22V4m-7 7 7-7 7 7M8 18l-5 5 5 4m16-9 5 5-5 4M11 28h10"/></svg>跳跃砸地<kbd>空格</kbd></button>
+<button id="strike"><svg viewBox="0 0 32 32"><path d="M4 14V9a3 3 0 0 1 6 0v6-9a3 3 0 0 1 6 0v9-8a3 3 0 0 1 6 0v8-5a3 3 0 0 1 6 0v9l-5 8H11L4 19v-5h12v5h-6"/></svg><span id="strikeLabel">出拳</span><kbd>J</kbd></button>
+</div></footer>
+<div id="overlay" class="overlay"><main class="postcard"><figure class="intro-art"><img src="assets/port-cover.png" alt="鲸鲸与海港摩天轮"><figcaption>BLUE BAY　 /　 蓝湾港</figcaption></figure><section class="panel"><h1>鲸鲸大王</h1><strong class="edition">港湾漫游　 /　 自由模式</strong><p>向内陆走两条街找高架列车，再往里就是游乐园。沿海岸向右走可到达跨海大桥。</p><dl class="instructions"><dt>漫步</dt><dd>WASD 或方向键四向移动，Shift 冲撞，空格跳起并砸地</dd><dt>拾起</dt><dd>按住左键举起物体或迪迦，可边走边跳</dd><dt>抛出</dt><dd>拖甩松开或按 Q 蓄力后松开，E 轻放</dd><dt>鲸吞</dt><dd>R 吸入并喷出物体，空吞时发出声波</dd><dt>攻击</dt><dd>J 连拳或快投，右键定向攻击，L 甩尾或持物挥击</dd><dt>海港</dt><dd>X 掀浪，B 热气球，C 烟花，Z 切换视角</dd></dl><label class="theme-setting">天色<select id="theme"><option value="bay">蓝湾晴日</option><option value="sunset">蜜桃落日</option><option value="moon">月光海岸</option></select></label><button id="start" class="primary">进入蓝湾港　 →</button></section></main></div>
+<script src="physics.js"></script><script src="experience.js"></script><script src="grab-motion.js"></script><script src="handling.js"></script><script src="harbor.js"></script><script src="sound.js"></script><script src="quay.js"></script><script src="districts.js"></script><script src="game.js"></script>
+</body></html>
